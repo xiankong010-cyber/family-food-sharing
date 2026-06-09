@@ -1,0 +1,4 @@
+node_modules/
+food-data.json
+.DS_Store
+*.log

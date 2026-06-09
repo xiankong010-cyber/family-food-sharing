@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="家庭食物清单">
+  <title>🍎 家庭食物清单</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 头部 -->
+    <header class="app-header">
+      <div class="header-top">
+        <h1>🍎 家庭食物清单</h1>
+        <div class="online-badge" id="onlineBadge">
+          <span class="dot"></span>
+          <span id="onlineCount">1</span> 人在线
+        </div>
+      </div>
+      <p class="subtitle">同一家庭的设备实时共享 · 购买后即时更新</p>
+    </header>
+
+    <!-- 添加食物表单 -->
+    <div class="add-form">
+      <input
+        type="text"
+        id="foodName"
+        placeholder="输入食物名称，如：牛奶"
+        autocomplete="off"
+        maxlength="30"
+      >
+      <input
+        type="number"
+        id="foodQuantity"
+        placeholder="数量"
+        value="1"
+        min="1"
+        max="999"
+      >
+      <button id="addBtn" class="btn-add">➕ 添加</button>
+    </div>
+
+    <!-- 快捷提示 -->
+    <div class="quick-hints" id="quickHints">
+      <span class="hint-label">快捷添加：</span>
+      <button class="hint-chip" data-name="牛奶">🥛 牛奶</button>
+      <button class="hint-chip" data-name="鸡蛋">🥚 鸡蛋</button>
+      <button class="hint-chip" data-name="面包">🍞 面包</button>
+      <button class="hint-chip" data-name="苹果">🍎 苹果</button>
+      <button class="hint-chip" data-name="大米">🍚 大米</button>
+      <button class="hint-chip" data-name="鸡肉">🍗 鸡肉</button>
+      <button class="hint-chip" data-name="青菜">🥬 青菜</button>
+    </div>
+
+    <!-- 统计栏 -->
+    <div class="stats-bar" id="statsBar">
+      <span>共 <strong id="totalItems">0</strong> 种食物</span>
+      <span>总计 <strong id="totalQuantity">0</strong> 件</span>
+      <button id="clearBtn" class="btn-clear" title="清空清单">🗑️ 清空</button>
+    </div>
+
+    <!-- 食物列表 -->
+    <ul class="food-list" id="foodList">
+      <li class="empty-state" id="emptyState">
+        <div class="empty-icon">🛒</div>
+        <p>食物清单是空的</p>
+        <p class="empty-hint">添加你家需要购买的食物吧～</p>
+      </li>
+    </ul>
+
+    <!-- 底部提示 -->
+    <footer class="app-footer">
+      <p>💡 将此页面共享给家庭成员，所有人可实时查看和修改</p>
+      <p class="footer-info" id="connectionStatus">连接中...</p>
+    </footer>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
